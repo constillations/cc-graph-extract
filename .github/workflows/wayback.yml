@@ -1,0 +1,12 @@
+name: wayback
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 wayback.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: wayback, path: wayback.csv, retention-days: 7}
