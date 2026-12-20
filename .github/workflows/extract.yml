@@ -2,14 +2,19 @@ name: extract
 on:
   workflow_dispatch:
     inputs:
-      release: {default: cc-main-2026-sep-oct-nov}
+      releases: {default: "[\"cc-main-2026-sep-oct-nov\"]"}
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        release: ${{ fromJSON(inputs.releases) }}
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y pigz mawk >/dev/null
-      - run: bash extract.sh ${{ inputs.release }}
+      - run: bash extract.sh ${{ matrix.release }}
       - uses: actions/upload-artifact@v4
-        with: {name: "${{ inputs.release }}", path: out/, retention-days: 7}
+        with: {name: "${{ matrix.release }}", path: out/, retention-days: 7}
