@@ -8,7 +8,7 @@ for d in open("wb_domains.txt").read().split():
         try:
             j = json.load(urllib.request.urlopen(urllib.request.Request("https://web.archive.org/cdx/search/cdx?" + q, headers={"User-Agent": "research-script/1.0"}), timeout=60))
             ts = [x[0] for x in j[1:]]
-            out.write(f"{d},{ts[0][:4] if ts else },{len(ts)}\n"); out.flush(); break
+            out.write(f"{d},{ts[0][:4] if ts else str()},{len(ts)}\n"); out.flush(); break
         except Exception as e:
             print(d, "retry", e, file=sys.stderr)
     time.sleep(1.5)
