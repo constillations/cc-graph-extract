@@ -1,0 +1,15 @@
+name: extract
+on:
+  workflow_dispatch:
+    inputs:
+      release: {default: cc-main-2026-sep-oct-nov}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y pigz mawk >/dev/null
+      - run: bash extract.sh ${{ inputs.release }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ inputs.release }}", path: out/, retention-days: 7}
