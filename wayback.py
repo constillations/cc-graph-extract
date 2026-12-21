@@ -1,7 +1,8 @@
 # Wayback CDX per domain: first capture year + months with captures. Polite: 1 request at a time, backoff on 429.
 import json, sys, time, urllib.request, urllib.parse
 out = open("wayback.csv", "w"); out.write("domain,wb_first,wb_months\n")
-for d in open("wb_domains.txt").read().split():
+D = open("wb_domains.txt").read().split(); i, n = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (0, 1)
+for d in D[i::n]:
     q = urllib.parse.urlencode(dict(url=d, output="json", fl="timestamp", collapse="timestamp:6", limit=3000))
     for wait in [0, 10, 30, 60, 120]:
         time.sleep(wait)
